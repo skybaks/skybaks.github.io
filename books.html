@@ -10,60 +10,23 @@
         </header>
 
         <h1>Books</h1>
-        Keeping track of books that I have read or would like to read.
+        Keeping track of books that I have read or am reading.
+        <br/>
         <br/>
 
-        <h2>Completed</h2>
-        Date is the date of completion. This is not an exhaustive lifetime list. I only started recording my reading in April of 2026.
-
-        <ul>
-            <li>2026-04-19; Slaughterhouse-five; Vonnegut, Kurt</li>
-            <li>2026-04-25; The Dispossessed; Le Guin, Ursula K.</li>
-            <li>2026-04-28; The Slow Regard of Silent Things; Rothfuss, Patrick</li>
-            <li>2026-05-09; I Know Why The Caged Bird Sings; Angelou, Maya</li>
-            <li>2026-05-19; The Eternaut; Oesterheld, Héctor Germán</li>
-            <li>2026-05-19; War Stories; Zerr, J. J.</li>
-            <li>2026-05-24; Nineteen Eighty-Four; Orwell, George</li>
-            <li>2026-06-05; Picnic at Hanging Rock; Lindsay, Joan</li>
-            <li>2026-06-08; Rendezvous with Rama; Clarke, Arthur C.</li>
-            <li>2026-06-12; Fear and Trembling; Kierkegaard, Søren</li>
-            <li>2026-06-22; Conscience: The Origins of Moral Intuition; Churchland, Patricia S.</li>
-            <li>2026-06-27; Out of the Silent Planet; Lewis, C. S.</li>
-            <li>2026-07-01; A Canticle for Leibowitz; Miller, Walter M.</li>
-            <li>2026-07-06; A Lodging of Wayfaring Men; Rosenberg, Paul</li>
-            <li>2026-07-19; The Left Hand of Darkness; Le Guin, Ursula K.</li>
-            <li>2026-07-26; Siddhartha; Hesse, Hermann</li>
-            <li>2026-07-29; The Player of Games; Banks, Iain M.</li>
-            <li>2026-08-10; Magnifica Humanitas; Pope Leo XIV</li>
-            <li>2026-08-19; The City and the Stars; Clarke, Arthur C.</li>
-            <li>2026-08-23; Fourth Wing; Yarros, Rebecca</li>
-            <li>2026-08-26; Iron Flame; Yarros, Rebecca</li>
-            <li>2026-08-29; Onyx Storm; Yarros, Rebecca</li>
-            <li>2026-09-03; The Code of the Woosters; Wodehouse, P. G.</li>
-            <li>2026-09-10; Stranger in a Strange Land; Heinlein, Robert A.</li>
-            <li>2026-09-15; The Book of Azrael; Nicole, Amber V.</li>
-            <li>2026-09-20; The Throne of Broken Gods; Nicole, Amber V.</li>
-            <li>2026-09-22; Piranesi; Clarke, Susanna</li>
-            <li>2026-09-27; The Dawn of the Cursed Queen; Nicole, Amber V.</li>
-            <li>2026-09-29; The Fortunate Fall; Reed, Cameron</li>
-            <li>2026-10-04; The Wrath of the Fallen; Nicole, Amber V.</li>
-            <li>2026-10-18; East of Eden; Steinbeck, John</li>
-            <li>2026-11-01; Blood Meridian; McCarthy, Cormac</li>
-            <li>2026-11-11; Ramona; Jackson, Helen Hunt</li>
-            <li>2026-11-19; Neuromancer; Gibson, William</li>
-            <li>2026-11-24; Yesteryear; Burke, Caro Claire</li>
-            <li>2026-12-01; Ancillary Justice; Leckie, Ann</li>
-            <li>2026-12-09; Klara and the Sun; Ishiguro, Kazuo</li>
-            <li>2026-12-18; What We Are Seeking; Reed, Cameron</li>
-            <li>2026-12-24; The Fortunate Fall; Reed, Cameron</li>
-            <li>2026-12-26; Elder Race; Tchaikovsky, Adrian</li>
-        </ul>
-
-        <h2>In Progress</h2>
-        Book(s) that I am currently reading.
-
-        <ul>
-        </ul>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Date Started</th>
+                    <th>Date Finished</th>
+                </tr>
+            </thead>
+            <tbody id="books-table-body">
+                <!--script below is resposible for filling this is from the json data-->
+            </tbody>
+        </table>
 
         <h2>To Do</h2>
         Book(s) that I would like to read.
@@ -97,4 +60,47 @@
             <li>The Colour of Magic; Pratchett, Terry</li>
         </ul>
     </body>
+    <script>
+        function sortBooklistInPlace(booklist, sortColumn, sortDescending) {
+            booklist.sort((a, b) => {
+                if (a[sortColumn] < b[sortColumn]) { return sortDescending ? 1 : -1; }
+                else if (a[sortColumn] > b[sortColumn]) { return sortDescending ? -1 : 1; }
+                return 0;
+            });
+        }
+        function createBooklistTableEntry(title, author, started, finished) {
+            let tableRowElem = document.createElement("tr");
+            let titleElem = document.createElement("td");
+            titleElem.textContent = title;
+            tableRowElem.appendChild(titleElem);
+            let authorElem = document.createElement("td");
+            authorElem.textContent = author;
+            tableRowElem.appendChild(authorElem);
+            let startedElem = document.createElement("td");
+            startedElem.textContent = started;
+            tableRowElem.appendChild(startedElem);
+            let finshedElem = document.createElement("td");
+            finshedElem.textContent = finished;
+            tableRowElem.appendChild(finshedElem);
+            return tableRowElem;
+        }
+        function booklistRequestLoaded() {
+            let tableBodyElem = document.getElementById('books-table-body');
+            const books = JSON.parse(this.responseText).list;
+            sortBooklistInPlace(books, "date_started", true);
+            for (let i = 0; i < books.length; i++) {
+                let tableRow = createBooklistTableEntry(
+                    books[i].title,
+                    books[i].author,
+                    books[i].date_started,
+                    books[i].date_completed,
+                );
+                tableBodyElem.appendChild(tableRow);
+            }
+        }
+        const xreq = new XMLHttpRequest();
+        xreq.addEventListener("load", booklistRequestLoaded);
+        xreq.open("GET", "/etc/static-data-031164df-9cf6-48bb-8234-1a74ad3620aa/books.json");
+        xreq.send();
+    </script>
 </html>
