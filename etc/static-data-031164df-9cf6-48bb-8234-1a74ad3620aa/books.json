@@ -251,5 +251,33 @@
             "author": "Leckie, Ann",
             "date_started": "2026-12-30"
         }
+    ],
+    "todo": [
+        { "title": "The End of Everything", "author": "Harrison, M. John", "pages": 208 },
+        { "title": "A Fire Upon The Deep", "author": "Vinge, Vernor", "pages": 613 },
+        { "title": "Count Zero", "author": "Gibson, William", "pages": 308 },
+        { "title": "War is a Racket", "author": "Butler, Smedley D.", "pages": 79 },
+        { "title": "The Forge of God", "author": "Bear, Greg", "pages": 474 },
+        { "title": "Lords of the Starship", "author": "Geston, Mark S.", "pages": 158 },
+        { "title": "A Psalm for the Wild-Built", "author": "Chambers, Becky", "pages": 151 },
+        { "title": "The Road", "author": "McCarthy, Cormac", "pages": 241 },
+        { "title": "Perelandra", "author": "Lewis, C. S.", "pages": 314 },
+        { "title": "That Hideous Strength", "author": "Lewis, C. S.", "pages": 534 },
+        { "title": "Do Androids Dream of Electric Sheep?", "author": "Dick, Philip K.", "pages": 258 },
+        { "title": "Ubik", "author": "Dick, Philip K.", "pages": 288 },
+        { "title": "Solaris", "author": "Lem, Stanislaw", "pages": 204 },
+        { "title": "The Moon Is a Harsh Mistriss", "author": "Heinlein, Robert A.", "pages": 288 },
+        { "title": "Starship Troopers", "author": "Heinlein, Robert A.", "pages": 208 },
+        { "title": "The Forever War", "author": "Haldeman, Joe", "pages": 278 },
+        { "title": "Childhood's End", "author": "Clarke, Arthur C.", "pages": 224 },
+        { "title": "A Theory of Justice", "author": "Rawls, John", "pages": 824 },
+        { "title": "Report to Greco", "author": "Kazantzakis, Nikos", "pages": 611 },
+        { "title": "Something Wicked This Way Comes", "author": "Bradbury, Ray", "pages": 293 },
+        { "title": "To Kill a Mockingbird", "author": "Lee, Harper", "pages": 323 },
+        { "title": "In Cold Blood", "author": "Capote, Truman", "pages": 343 },
+        { "title": "Justine", "author": "de Sade, Marquis", "pages": 264 },
+        { "title": "Retro", "author": "Goldstein, Jessica M", "pages": 416 },
+        { "title": "The Felicity Complex", "author": "Clarke, August", "pages": 320 },
+        { "title": "The Colour of Magic", "author": "Pratchett, Terry", "pages": 287 }
     ]
 }
