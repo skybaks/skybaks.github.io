@@ -405,7 +405,7 @@
                 let tableRow = createTableRow([
                     g_books.todo[i].title,
                     g_books.todo[i].author,
-                    (g_books.todo[i].pages < 400 ? "✅" : "❌") + ` (${g_books.todo[i].pages})`,
+                    `${(g_books.todo[i].pages < 400 ? "✅" : "❌")} (${g_books.todo[i].pages})`,
                 ]);
                 todoTableBodyElem.appendChild(tableRow);
             }
