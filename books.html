@@ -1,7 +1,9 @@
 <!doctype html>
 <html>
-    <base href="https://skybaks.github.io" />
-    <title>books</title>
+    <head>
+        <base href="https://skybaks.github.io" />
+        <title>books</title>
+    </head>
     <body>
         <header>
             <a href="/">home</a>
@@ -49,17 +51,301 @@
 
     </body>
     <script>
-        var g_books = undefined;
-        function bookDataConvertDates(bookData) {
-            for (let i = 0; i < bookData.list.length; ++i) {
-                if (bookData.list[i].date_started !== undefined) {
-                    bookData.list[i].date_started = Temporal.PlainDate.from(bookData.list[i].date_started);
+    </script>
+    <script>
+        var g_books =
+        {
+            "list": [
+                {
+                    "title": "Slaughterhouse-five",
+                    "author": "Vonnegut, Kurt",
+                    "date_started": "2026-04-14",
+                    "date_completed": "2026-04-19"
+                },
+                {
+                    "title": "The Dispossessed",
+                    "author": "Le Guin, Ursula K.",
+                    "date_started": "2026-04-20",
+                    "date_completed": "2026-04-25"
+                },
+                {
+                    "title": "The Slow Regard of Silent Things",
+                    "author": "Rothfuss, Patrick",
+                    "date_started": "2026-04-26",
+                    "date_completed": "2026-04-28"
+                },
+                {
+                    "title": "I Know Why The Caged Bird Sings",
+                    "author": "Angelou, Maya",
+                    "date_started": "2026-04-29",
+                    "date_completed": "2026-05-09"
+                },
+                {
+                    "title": "The Eternaut",
+                    "author": "Oesterheld, Héctor Germán",
+                    "date_started": "2026-05-10",
+                    "date_completed": "2026-05-19"
+                },
+                {
+                    "title": "War Stories",
+                    "author": "Zerr, J. J.",
+                    "date_started": "2026-05-10",
+                    "date_completed": "2026-05-19"
+                },
+                {
+                    "title": "Nineteen Eighty-Four (1984)",
+                    "author": "Orwell, George",
+                    "date_started": "2026-05-20",
+                    "date_completed": "2026-05-24"
+                },
+                {
+                    "title": "Picnic at Hanging Rock",
+                    "author": "Lindsay, Joan",
+                    "date_started": "2026-05-25",
+                    "date_completed": "2026-06-05"
+                },
+                {
+                    "title": "Rendezvous with Rama",
+                    "author": "Clarke, Arthur C.",
+                    "date_started": "2026-06-07",
+                    "date_completed": "2026-06-08"
+                },
+                {
+                    "title": "Fear and Trembling",
+                    "author": "Kierkegaard, Søren",
+                    "date_started": "2026-06-07",
+                    "date_completed": "2026-06-12"
+                },
+                {
+                    "title": "Conscience: The Origins of Moral Intuition",
+                    "author": "Churchland, Patricia S.",
+                    "date_started": "2026-06-14",
+                    "date_completed": "2026-06-22"
+                },
+                {
+                    "title": "Out of the Silent Planet",
+                    "author": "Lewis, C. S.",
+                    "date_started": "2026-06-22",
+                    "date_completed": "2026-06-27"
+                },
+                {
+                    "title": "A Canticle for Leibowitz",
+                    "author": "Miller, Walter M.",
+                    "date_started": "2026-06-28",
+                    "date_completed": "2026-07-01"
+                },
+                {
+                    "title": "A Lodging of Wayfaring Men",
+                    "author": "Rosenberg, Paul",
+                    "date_started": "2026-07-02",
+                    "date_completed": "2026-07-06"
+                },
+                {
+                    "title": "The Left Hand of Darkness",
+                    "author": "Le Guin, Ursula K.",
+                    "date_started": "2026-07-07",
+                    "date_completed": "2026-07-19"
+                },
+                {
+                    "title": "Siddartha",
+                    "author": "Hesse, Hermann",
+                    "date_started": "2026-07-20",
+                    "date_completed": "2026-07-26"
+                },
+                {
+                    "title": "The Player of Games",
+                    "author": "Banks, Iain M.",
+                    "date_started": "2026-07-27",
+                    "date_completed": "2026-07-29"
+                },
+                {
+                    "title": "Magnifica Humanitas",
+                    "author": "Pope Leo XIV",
+                    "date_started": "2026-08-02",
+                    "date_completed": "2026-08-10"
+                },
+                {
+                    "title": "The City and the Stars",
+                    "author": "Clarke, Arthur C.",
+                    "date_started": "2026-08-13",
+                    "date_completed": "2026-08-19"
+                },
+                {
+                    "title": "Fourth Wing",
+                    "author": "Yarros, Rebecca",
+                    "date_started": "2026-08-22",
+                    "date_completed": "2026-08-23"
+                },
+                {
+                    "title": "Iron Flame",
+                    "author": "Yarros, Rebecca",
+                    "date_started": "2026-08-24",
+                    "date_completed": "2026-08-26"
+                },
+                {
+                    "title": "Onyx Storm",
+                    "author": "Yarros, Rebecca",
+                    "date_started": "2026-08-27",
+                    "date_completed": "2026-08-29"
+                },
+                {
+                    "title": "The Code of the Woosters",
+                    "author": "Wodehouse, P. G.",
+                    "date_started": "2026-09-02",
+                    "date_completed": "2026-09-03"
+                },
+                {
+                    "title": "Stranger in a Strange Land",
+                    "author": "Heinlein, Robert A.",
+                    "date_started": "2026-09-04",
+                    "date_completed": "2026-09-10"
+                },
+                {
+                    "title": "The Book of Azrael",
+                    "author": "Nicole, Amber V.",
+                    "date_started": "2026-09-11",
+                    "date_completed": "2026-09-15"
+                },
+                {
+                    "title": "The Throne of Broken Gods",
+                    "author": "Nicole, Amber V.",
+                    "date_started": "2026-09-16",
+                    "date_completed": "2026-09-20"
+                },
+                {
+                    "title": "Piranesi",
+                    "author": "Clarke, Susanna",
+                    "date_started": "2026-09-21",
+                    "date_completed": "2026-09-22"
+                },
+                {
+                    "title": "The Dawn of the Cursed Queen",
+                    "author": "Nicole, Amber V.",
+                    "date_started": "2026-09-22",
+                    "date_completed": "2026-09-27"
+                },
+                {
+                    "title": "The Fortunate Fall",
+                    "author": "Reed, Cameron",
+                    "date_started": "2026-09-28",
+                    "date_completed": "2026-09-29"
+                },
+                {
+                    "title": "The Wrath of the Fallen",
+                    "author": "Nicole, Amber V.",
+                    "date_started": "2026-09-30",
+                    "date_completed": "2026-10-04"
+                },
+                {
+                    "title": "East of Eden",
+                    "author": "Steinbeck, John",
+                    "date_started": "2026-10-06",
+                    "date_completed": "2026-10-18"
+                },
+                {
+                    "title": "Blood Meridian",
+                    "author": "McCarthy, Cormac",
+                    "date_started": "2026-10-24",
+                    "date_completed": "2026-11-01"
+                },
+                {
+                    "title": "Ramona",
+                    "author": "Jackson, Helen Hunt",
+                    "date_started": "2026-11-06",
+                    "date_completed": "2026-11-11"
+                },
+                {
+                    "title": "Neuromancer",
+                    "author": "Gibson, William",
+                    "date_started": "2026-11-15",
+                    "date_completed": "2026-11-19"
+                },
+                {
+                    "title": "Yesteryear",
+                    "author": "Burke, Caro Claire",
+                    "date_started": "2026-11-21",
+                    "date_completed": "2026-11-24"
+                },
+                {
+                    "title": "Ancillary Justice",
+                    "author": "Leckie, Ann",
+                    "date_started": "2026-11-28",
+                    "date_completed": "2026-12-01"
+                },
+                {
+                    "title": "Klara and the Sun",
+                    "author": "Ishiguro, Kazuo",
+                    "date_started": "2026-12-02",
+                    "date_completed": "2026-12-09"
+                },
+                {
+                    "title": "What We Are Seeking",
+                    "author": "Reed, Cameron",
+                    "date_started": "2026-12-13",
+                    "date_completed": "2026-12-18"
+                },
+                {
+                    "title": "The Fortunate Fall",
+                    "author": "Reed, Cameron",
+                    "date_started": "2026-12-21",
+                    "date_completed": "2026-12-24"
+                },
+                {
+                    "title": "Elder Race",
+                    "author": "Tchaikovsky, Adrian",
+                    "date_started": "2026-12-25",
+                    "date_completed": "2026-12-26"
+                },
+                {
+                    "title": "Ancillary Sword",
+                    "author": "Leckie, Ann",
+                    "date_started": "2026-12-27",
+                    "date_completed": "2026-12-30"
+                },
+                {
+                    "title": "Ancillary Mercy",
+                    "author": "Leckie, Ann",
+                    "date_started": "2026-12-30"
                 }
-                if (bookData.list[i].date_completed !== undefined) {
-                    bookData.list[i].date_completed = Temporal.PlainDate.from(bookData.list[i].date_completed);
-                }
+            ],
+            "todo": [
+                { "title": "The End of Everything", "author": "Harrison, M. John", "pages": 208 },
+                { "title": "A Fire Upon The Deep", "author": "Vinge, Vernor", "pages": 613 },
+                { "title": "Count Zero", "author": "Gibson, William", "pages": 308 },
+                { "title": "War is a Racket", "author": "Butler, Smedley D.", "pages": 79 },
+                { "title": "The Forge of God", "author": "Bear, Greg", "pages": 474 },
+                { "title": "Lords of the Starship", "author": "Geston, Mark S.", "pages": 158 },
+                { "title": "A Psalm for the Wild-Built", "author": "Chambers, Becky", "pages": 151 },
+                { "title": "The Road", "author": "McCarthy, Cormac", "pages": 241 },
+                { "title": "Perelandra", "author": "Lewis, C. S.", "pages": 314 },
+                { "title": "That Hideous Strength", "author": "Lewis, C. S.", "pages": 534 },
+                { "title": "Do Androids Dream of Electric Sheep?", "author": "Dick, Philip K.", "pages": 258 },
+                { "title": "Ubik", "author": "Dick, Philip K.", "pages": 288 },
+                { "title": "Solaris", "author": "Lem, Stanislaw", "pages": 204 },
+                { "title": "The Moon Is a Harsh Mistriss", "author": "Heinlein, Robert A.", "pages": 288 },
+                { "title": "Starship Troopers", "author": "Heinlein, Robert A.", "pages": 208 },
+                { "title": "The Forever War", "author": "Haldeman, Joe", "pages": 278 },
+                { "title": "Childhood's End", "author": "Clarke, Arthur C.", "pages": 224 },
+                { "title": "A Theory of Justice", "author": "Rawls, John", "pages": 824 },
+                { "title": "Report to Greco", "author": "Kazantzakis, Nikos", "pages": 611 },
+                { "title": "Something Wicked This Way Comes", "author": "Bradbury, Ray", "pages": 293 },
+                { "title": "To Kill a Mockingbird", "author": "Lee, Harper", "pages": 323 },
+                { "title": "In Cold Blood", "author": "Capote, Truman", "pages": 343 },
+                { "title": "Justine", "author": "de Sade, Marquis", "pages": 264 },
+                { "title": "Retro", "author": "Goldstein, Jessica M", "pages": 416 },
+                { "title": "The Felicity Complex", "author": "Clarke, August", "pages": 320 },
+                { "title": "The Colour of Magic", "author": "Pratchett, Terry", "pages": 287 }
+            ]
+        };
+        for (let i = 0; i < g_books.list.length; ++i) {
+            if (g_books.list[i].date_started !== undefined) {
+                g_books.list[i].date_started = Temporal.PlainDate.from(g_books.list[i].date_started);
+            }
+            if (g_books.list[i].date_completed !== undefined) {
+                g_books.list[i].date_completed = Temporal.PlainDate.from(g_books.list[i].date_completed);
             }
         }
+
         function sortByDate(booklist, sortColumn, sortDescending) {
             booklist.sort((a, b) => {
                 let result = Temporal.PlainDate.compare(a[sortColumn], b[sortColumn]);
@@ -73,77 +359,46 @@
                 return 0;
             });
         }
-        function createBooklistTableEntry(title, author, started, finished) {
+        function createTableRow(rowData) {
             let tableRowElem = document.createElement("tr");
-
-            let titleElem = document.createElement("td");
-            titleElem.textContent = title;
-            tableRowElem.appendChild(titleElem);
-
-            let authorElem = document.createElement("td");
-            authorElem.textContent = author;
-            tableRowElem.appendChild(authorElem);
-
-            let startedElem = document.createElement("td");
-            startedElem.textContent = started;
-            tableRowElem.appendChild(startedElem);
-
-            let finshedElem = document.createElement("td");
-            finshedElem.textContent = finished;
-            tableRowElem.appendChild(finshedElem);
-
-            return tableRowElem;
-        }
-        function createTodolistTableEntry(title, author, pages) {
-            let tableRowElem = document.createElement("tr");
-
-            let titleElem = document.createElement("td");
-            titleElem.textContent = title;
-            tableRowElem.appendChild(titleElem);
-
-            let authorElem = document.createElement("td");
-            authorElem.textContent = author;
-            tableRowElem.appendChild(authorElem);
-
-            let pagesElem = document.createElement("td");
-            if (pages < 400) {
-                pagesElem.textContent = "✅";
-            } else {
-                pagesElem.textContent = "❌";
+            for (let i = 0; i < rowData.length; ++i) {
+                let dataElem = document.createElement("td");
+                dataElem.textContent = rowData[i];
+                tableRowElem.appendChild(dataElem);
             }
-            pagesElem.textContent += " (" + pages + ")";
-            tableRowElem.appendChild(pagesElem);
-
             return tableRowElem;
         }
-        function booklistRequestLoaded() {
-            g_books = JSON.parse(this.responseText);
-            bookDataConvertDates(g_books);
+        function updateBooksTable() {
             sortByDate(g_books.list, "date_started", true);
             let tableBodyElem = document.getElementById('books-table-body');
+            while (tableBodyElem.firstElementChild !== null) { tableBodyElem.firstElementChild.remove(); }
             for (let i = 0; i < g_books.list.length; i++) {
-                let tableRow = createBooklistTableEntry(
+                let tableRow = createTableRow([
                     g_books.list[i].title,
                     g_books.list[i].author,
                     g_books.list[i].date_started,
                     g_books.list[i].date_completed,
-                );
+                ]);
                 tableBodyElem.appendChild(tableRow);
             }
+        }
+        function updateTodoTable() {
             sortByString(g_books.todo, "author", false);
             let todoTableBodyElem = document.getElementById("todo-table-body");
+            while (todoTableBodyElem.firstElementChild !== null) { todoTableBodyElem.firstElementChild.remove(); }
             for (let i = 0; i < g_books.todo.length; i++) {
-                let tableRow = createTodolistTableEntry(
+                let tableRow = createTableRow([
                     g_books.todo[i].title,
                     g_books.todo[i].author,
-                    g_books.todo[i].pages,
-                );
+                    (g_books.todo[i].pages < 400 ? "✅" : "❌") + ` (${g_books.todo[i].pages})`,
+                ]);
                 todoTableBodyElem.appendChild(tableRow);
             }
         }
-        const xreq = new XMLHttpRequest();
-        xreq.addEventListener("load", booklistRequestLoaded);
-        xreq.open("GET", "/etc/static-data-031164df-9cf6-48bb-8234-1a74ad3620aa/books.json");
-        xreq.send();
+        function initialize() {
+            updateBooksTable();
+            updateTodoTable();
+        }
+        initialize();
     </script>
 </html>
