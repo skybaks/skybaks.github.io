@@ -49,9 +49,24 @@
             </tbody>
         </table>
 
+        <h2>Stats</h2>
+        Some statistics which are interesting to me.
+        <br/>
+        <br/>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Books read</th>
+                </tr>
+            </thead>
+            <tbody id="stats-table-body">
+                <!--filled in by script-->
+            </tbody>
+        </table>
+
     </body>
-    <script>
-    </script>
     <script>
         var g_books =
         {
@@ -395,9 +410,28 @@
                 todoTableBodyElem.appendChild(tableRow);
             }
         }
+        function updateStatsTable() {
+            let years = {};
+            for (const b of g_books.list) {
+                if (b.date_completed !== undefined) {
+                    if (!(b.date_completed.year in years)) {
+                        years[b.date_completed.year] = { books_read: 1 };
+                    } else {
+                        years[b.date_completed.year].books_read += 1;
+                    }
+                }
+            }
+            let statsTableBodyElem = document.getElementById("stats-table-body");
+            while (statsTableBodyElem.firstElementChild !== null) {statsTableBodyElem.firstElementChild.remove(); }
+            for (const year in years) {
+                let tableRow = createTableRow([year, years[year].books_read]);
+                statsTableBodyElem.appendChild(tableRow);
+            }
+        }
         function initialize() {
             updateBooksTable();
             updateTodoTable();
+            updateStatsTable();
         }
         initialize();
     </script>
